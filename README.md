@@ -2,8 +2,8 @@
 
 Hosted Model Context Protocol (MCP) endpoints fusing **13 official US FDA, CMS Medicare Part D & B, Health Canada, and EU EMA databases** into real-time structured JSON drug dossiers.
 
-- **Developer Portal & Quickstart**: https://nsfclabs.github.io
-- **Privacy Policy**: https://nsfclabs.github.io/privacy
+- **Developer Portal & Quickstart**: https://labs.nsfc.app
+- **Privacy Policy**: https://labs.nsfc.app/privacy
 - **Apify Store Profile**: https://apify.com/nsfclabs
 - **Support**: support@nsfc.app
 

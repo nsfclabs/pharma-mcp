@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.nsfc/us-eu-loe-arbitrage",
+  "title": "US\u2013EU Pharma & Biosimilar Exclusivity Arbitrage",
+  "description": "Live 9-DB US FDA x EU EMA biosimilar, orphan exclusivity & CMS Medicare IRA MCP.",
+  "repository": {
+    "url": "https://github.com/nsfclabs/pharma-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://labs.nsfc.app",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nsfclabs/us-eu-loe-arbitrage",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Apify API token (OAuth 2.0 is also supported directly by mcp.apify.com)",
+          "value": "Bearer {apify_api_token}",
+          "isRequired": false,
+          "variables": {
+            "apify_api_token": {
+              "description": "Your Apify API token from console.apify.com",
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
