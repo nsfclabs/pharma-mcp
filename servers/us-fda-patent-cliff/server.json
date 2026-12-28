@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nsfclabs/us-fda-patent-cliff",
+  "title": "US FDA Patent Cliff & Medicare IRA Intelligence",
+  "description": "Live 6-DB US FDA Orange/Purple Book, Paragraph IV, shortages & CMS Medicare IRA MCP.",
+  "repository": {
+    "url": "https://github.com/nsfclabs/pharma-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/nsfclabs/us-fda-patent-cliff",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nsfclabs/us-fda-patent-cliff",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Apify API token (OAuth 2.0 is also supported directly by mcp.apify.com)",
+          "value": "Bearer {apify_api_token}",
+          "isRequired": false,
+          "variables": {
+            "apify_api_token": {
+              "description": "Your Apify API token from console.apify.com",
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

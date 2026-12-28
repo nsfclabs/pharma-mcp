@@ -1,0 +1,57 @@
+name: Publish Pharma MCP Suite to Official MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "servers/**/server.json"
+      - ".github/workflows/publish-mcp.yml"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.43
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download mcp-publisher binary
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "${archive}" "${base_url}/${archive}"
+          tar -xzf "${archive}" mcp-publisher
+          chmod +x ./mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Validate all 5 server.json manifests
+        run: |
+          set -euo pipefail
+          for f in servers/*/server.json; do
+            echo "=== Validating ${f} ==="
+            ./mcp-publisher validate "${f}"
+          done
+
+      - name: Authenticate to Official MCP Registry via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish all 5 MCP servers
+        run: |
+          set -euo pipefail
+          for f in servers/*/server.json; do
+            echo "=== Publishing ${f} ==="
+            ./mcp-publisher publish --skip-existing "${f}"
+          done
