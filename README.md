@@ -1,11 +1,35 @@
 # NSFC Labs — Pharmaceutical Exclusivity & Medicare IRA MCP Suite
 
-Hosted Model Context Protocol (MCP) endpoints fusing **13 official US FDA, CMS Medicare Part D & B, Health Canada, and EU EMA databases** into real-time structured JSON drug dossiers.
+[![nsfclabs/pharma-mcp MCP server](https://glama.ai/mcp/servers/nsfclabs/pharma-mcp/badges/score.svg)](https://glama.ai/mcp/servers/nsfclabs/pharma-mcp)
+[![Global G3 Matrix MCP connector](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix)
+
+Model Context Protocol (MCP) server and hosted Streamable HTTP endpoints joining **13 public US FDA, CMS Medicare Part D & B, Health Canada, and EU EMA databases** into structured JSON drug dossiers.
 
 - **Developer Portal & Quickstart**: https://labs.nsfc.app
 - **Privacy Policy**: https://labs.nsfc.app/privacy
+- **Glama Server Listing**: https://glama.ai/mcp/servers/nsfclabs/pharma-mcp
 - **Apify Store Profile**: https://apify.com/nsfclabs
 - **Support**: support@nsfc.app
+
+## Install & Run Locally (Zero-Dependency stdio Bridge, Node 18+)
+
+Use the built-in stdio bridge in Claude Desktop, Cursor, or Windsurf with no npm dependencies to install:
+
+```json
+{
+  "mcpServers": {
+    "nsfclabs-pharma": {
+      "command": "npx",
+      "args": ["-y", "github:nsfclabs/pharma-mcp", "--server", "global-g3-matrix"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Pass `--server all` to expose all 5 pharmaceutical datasets through one connection, or run `npx -y github:nsfclabs/pharma-mcp --list` to inspect all endpoints.
 
 ## Official DNS-Verified MCP Registry Endpoints (`app.nsfc/*`)
 
@@ -19,12 +43,12 @@ Hosted Model Context Protocol (MCP) endpoints fusing **13 official US FDA, CMS M
 
 ## Browse Tools & Test Online via Glama
 
-Each endpoint is verified on [Glama MCP Connectors](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix), where you can:
+This repository is listed on [Glama MCP Servers](https://glama.ai/mcp/servers/nsfclabs/pharma-mcp) and each hosted endpoint is verified on [Glama MCP Connectors](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix), where you can:
 
-- browse every tool schema and inspect its live TDQS quality score
-- test any pharmaceutical exclusivity query directly in the browser using [MCP Inspector](https://glama.ai/mcp/inspector)
+- browse the server's tools and check its live quality score
+- test pharmaceutical exclusivity queries directly in the browser using [MCP Inspector](https://glama.ai/mcp/inspector)
 
-## Client Configuration (Claude Desktop / Cursor / Windsurf)
+## Direct Streamable HTTP Configuration
 
 ```json
 {

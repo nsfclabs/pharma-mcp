@@ -1,0 +1,34 @@
+{
+  "name": "@nsfclabs/pharma-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP stdio bridge for NSFC Labs Pharmaceutical Patent Cliff, Exclusivity & Medicare IRA endpoints (US FDA, Health Canada, EU EMA, CMS).",
+  "type": "module",
+  "bin": {
+    "nsfclabs-pharma-mcp": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/cli.mjs",
+    "test": "node ./test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pharma",
+    "fda",
+    "orange-book",
+    "purple-book",
+    "patent-cliff",
+    "medicare-ira",
+    "health-canada",
+    "ema"
+  ],
+  "homepage": "https://labs.nsfc.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nsfclabs/pharma-mcp.git"
+  },
+  "license": "MIT"
+}
