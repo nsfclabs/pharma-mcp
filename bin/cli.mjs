@@ -190,6 +190,6 @@ rl.on("line", (line) => {
   chain = chain.then(() => forwardMessage(parsed));
 });
 
-rl.on("close", () => {
-  chain.finally(() => process.exit(0));
-});
+// Allow Node to drain stdout after EOF, including large multi-Actor tool lists.
+await new Promise((resolve) => rl.once("close", resolve));
+await chain;
