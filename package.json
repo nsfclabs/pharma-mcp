@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "description": "Zero-dependency MCP stdio bridge for NSFC Labs Pharmaceutical Patent Cliff, Exclusivity & Medicare IRA endpoints (US FDA, Health Canada, EU EMA, CMS).",
   "type": "module",
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "nsfclabs-pharma-mcp": "./bin/cli.mjs"
   },
