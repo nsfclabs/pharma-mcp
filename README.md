@@ -1,8 +1,14 @@
-# NSFC Labs — Pharmaceutical Exclusivity & Medicare IRA MCP Suite
+# Drug patent expiry, biosimilars and Medicare prices with Apify MCP
 
 [![Global G3 Matrix MCP connector](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix)
 
-Hosted Streamable HTTP Model Context Protocol (MCP) endpoints (plus an optional zero-dependency Node 18+ stdio bridge) joining **13 public US FDA, CMS Medicare Part D & B, Health Canada, and EU EMA databases** into structured JSON drug dossiers.
+Compare modeled protection dates and competitor matches across the US, Canada and EU. Five hosted MCP tools combine FDA, CMS, Health Canada and EMA records. A Node 18+ stdio bridge is available for clients that need it.
+
+| Research question | Start here |
+| --- | --- |
+| How do two drugs compare across three markets? | [Compare Ozempic and Mounjaro without signing in](https://labs.nsfc.app/compare?a=ozempic&b=mounjaro) · [Run Global G3 on Apify](https://apify.com/nsfclabs/global-g3-matrix) |
+| Which EU biosimilars match a US biologic? | [Enbrel example and screening inputs](examples/biosimilars.md) · [Open the US–EU Actor](https://apify.com/nsfclabs/us-eu-loe-arbitrage) |
+| How can I monitor a drug each week? | [Import the n8n workflow](examples/) |
 
 - **Free Zero-Login 571-Drug Web Screener**: https://labs.nsfc.app/drugs
 - **Developer Portal & 1-Click Installer (Cursor / VS Code)**: https://labs.nsfc.app
