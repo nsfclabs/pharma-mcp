@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.nsfc/global-g3-matrix",
-  "title": "Global Pharma Patent Cliff & IRA Matrix (US, EU, Canada)",
-  "description": "Live 13-DB US FDA, Health Canada, EU EMA & CMS Medicare/IRA patent cliff MCP.",
+  "title": "Global G3 Matrix | Drug Patent Expiry & Medicare IRA",
+  "description": "Compare US, Canada and EU drug patent dates, competition and Medicare prices by brand or ingredient.",
   "repository": {
     "url": "https://github.com/nsfclabs/pharma-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://labs.nsfc.app",
-  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app/drugs",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",

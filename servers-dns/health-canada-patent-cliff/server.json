@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.nsfc/health-canada-patent-cliff",
-  "title": "Health Canada Patent Cliff & CSP Intelligence",
-  "description": "Live 4-DB Health Canada Patent Register, CSP (+2yr), Data Protection & DPD MCP.",
+  "title": "Health Canada Drug Patents, CSP & Generic Competition",
+  "description": "Search Health Canada by drug name or DIN for patents, CSP dates and marketed generic matches.",
   "repository": {
     "url": "https://github.com/nsfclabs/pharma-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://labs.nsfc.app",
-  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app/#pharma-mcp",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",

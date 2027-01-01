@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.nsfc/us-canada-loe-arbitrage",
-  "title": "US\u2013Canada Pharma Exclusivity Arbitrage",
-  "description": "Live 10-DB US FDA x Health Canada x CMS Medicare LOE spread & IRA arbitrage MCP.",
+  "title": "US vs Canada Drug Patent Expiry & Generic Competition",
+  "description": "Compare FDA drug patents with Canadian DINs, generic matches and supplementary protection dates.",
   "repository": {
     "url": "https://github.com/nsfclabs/pharma-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://labs.nsfc.app",
-  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app/#pharma-mcp",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
