@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?actors=nsfclabs/us-fda-patent-cliff",
+      "url": "https://mcp.apify.com/?tools=nsfclabs/us-fda-patent-cliff",
       "headers": [
         {
           "name": "Authorization",

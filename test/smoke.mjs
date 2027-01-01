@@ -13,8 +13,8 @@ assert.match(helpOut, /glama\.ai\/mcp\/connectors\/app\.nsfc\/global-g3-matrix/)
 
 // 2. --list lists all 5 endpoints + all
 const listOut = execFileSync("node", [cli, "--list"], { encoding: "utf8" });
-assert.match(listOut, /global-g3-matrix\thttps:\/\/mcp\.apify\.com\/\?actors=nsfclabs\/global-g3-matrix/);
-assert.match(listOut, /us-eu-loe-arbitrage\thttps:\/\/mcp\.apify\.com\/\?actors=nsfclabs\/us-eu-loe-arbitrage/);
+assert.match(listOut, /global-g3-matrix\thttps:\/\/mcp\.apify\.com\/\?tools=nsfclabs\/global-g3-matrix/);
+assert.match(listOut, /us-eu-loe-arbitrage\thttps:\/\/mcp\.apify\.com\/\?tools=nsfclabs\/us-eu-loe-arbitrage/);
 
 // 3. Missing APIFY_TOKEN returns clean JSON-RPC error instead of crashing
 const req = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }) + "\n";

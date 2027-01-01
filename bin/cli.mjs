@@ -67,7 +67,7 @@ if (opts.help) {
 }
 if (opts.list) {
   for (const [k, actors] of Object.entries(SERVERS)) {
-    process.stdout.write(`${k}\thttps://mcp.apify.com/?actors=${actors}\n`);
+    process.stdout.write(`${k}\thttps://mcp.apify.com/?tools=${actors}\n`);
   }
   process.exit(0);
 }
@@ -80,7 +80,7 @@ if (!actors) {
   process.exit(1);
 }
 
-const endpoint = `https://mcp.apify.com/?actors=${actors}`;
+const endpoint = `https://mcp.apify.com/?tools=${actors}`;
 let sessionId = null;
 
 function writeMessage(obj) {

@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?actors=nsfclabs/health-canada-patent-cliff",
+      "url": "https://mcp.apify.com/?tools=nsfclabs/health-canada-patent-cliff",
       "headers": [
         {
           "name": "Authorization",

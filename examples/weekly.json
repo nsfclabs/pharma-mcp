@@ -1,0 +1,97 @@
+{
+  "name": "Weekly drug patent and Medicare monitor • Global G3",
+  "nodes": [
+    {
+      "name": "Weekly review",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "One G3 lookup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/nsfclabs~global-g3-matrix/run-sync-get-dataset-items?maxTotalChargeUsd=0.04",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\": \"Ozempic\", \"maxResults\": 1}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Apify header auth"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Compare with previous run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Weekly Pharma Regulatory Monitor — n8n Code node (Run Once for All Items)\n// REVIEW WARNING: Automated diff only. Verify all regulatory, LOE, IRA, and shortage changes against official CMS, FDA, EMA and Health Canada sources before acting.\nconst FIELDS = [\n  'brandName', 'usApplNo', 'usApplType', 'euProductNumber', 'caPrimaryDin',\n  'usActiveCompetitors', 'caActiveCompetitors', 'euCentralizedCompetitors',\n  'usTrueLoeDate', 'caTrueLoeDate', 'euStatutoryExclusivityEndDate',\n  'iraSelectedIpayYear', 'iraNegotiatedMfp30DayUsd', 'usExactFormShortage', 'euActiveShortage',\n];\nconst ID_RE = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$/;\nconst REVIEW_WARNING = 'Automated monitor output — human review required against official CMS, FDA, EMA and Health Canada sources before acting.';\nconst store = $getWorkflowStaticData('node');\nconst snapshots = (store.snapshots = store.snapshots || {});\nconst idMap = (store.idMap = store.idMap || {});\nconst isFirstRun = !store.initialized;\nconst items = $input.all();\nconst normId = (v, field, i) => {\n  if (v === null || v === undefined || v === '') return '';\n  if (typeof v !== 'string' && (typeof v !== 'number' || !Number.isFinite(v))) throw new Error(`Malformed ${field} at item ${i}`);\n  const s = String(v).trim().toUpperCase();\n  if (!ID_RE.test(s)) throw new Error(`Malformed ${field} \"${v}\" at item ${i}`);\n  return s;\n};\nconst seenKeys = new Set(), seenIds = new Set(), parsed = [];\nfor (let i = 0; i < items.length; i++) {\n  const d = items[i]?.json;\n  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error(`Malformed input item at index ${i}`);\n  const usNo = normId(d.usApplNo, 'usApplNo', i), usType = normId(d.usApplType, 'usApplType', i);\n  const euNo = normId(d.euProductNumber, 'euProductNumber', i), caDin = normId(d.caPrimaryDin, 'caPrimaryDin', i);\n  if (usType && !usNo) throw new Error(`Malformed usApplType without usApplNo at item ${i}`);\n  const keys = [usNo && `US:${usType ? `${usType}-` : ''}${usNo}`, euNo && `EU:${euNo}`, caDin && `CA:${caDin}`].filter(Boolean);\n  if (!keys.length) throw new Error(`Missing regulatory ID at item ${i}`);\n  const matched = [...new Set(keys.map((k) => idMap[k]).filter(Boolean))];\n  if (matched.length > 1) throw new Error(`Conflicting regulatory IDs (${keys.join(', ')}) at item ${i}`);\n  const id = matched[0] || keys[0];\n  if (seenIds.has(id) || keys.some((k) => seenKeys.has(k))) throw new Error(`Duplicate ID (${id}) at item ${i}`);\n  seenIds.add(id);\n  keys.forEach((k) => seenKeys.add(k));\n  parsed.push({ id, keys, d });\n}\nconst now = new Date().toISOString();\nconst results = parsed.map(({ id, keys, d }) => {\n  const prev = snapshots[id];\n  const merged = prev ? { ...prev } : {};\n  const changes = {};\n  for (const f of FIELDS) {\n    const v = d[f];\n    if (v === null || v === undefined || v === '' || Number.isNaN(v)) continue;\n    if (prev && JSON.stringify(merged[f]) !== JSON.stringify(v)) changes[f] = { old: merged[f] ?? null, new: v };\n    merged[f] = v;\n  }\n  const status = isFirstRun ? 'baseline' : !prev ? 'new' : Object.keys(changes).length ? 'changed' : 'unchanged';\n  snapshots[id] = merged;\n  keys.forEach((k) => { idMap[k] = id; });\n  return { json: { recordId: id, status, checkedAt: now, changes, data: merged, reviewWarning: REVIEW_WARNING } };\n});\nif (parsed.length) store.initialized = true;\nreturn results;\n"
+      },
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "connections": {
+    "Weekly review": {
+      "main": [
+        [
+          {
+            "node": "One G3 lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One G3 lookup": {
+      "main": [
+        [
+          {
+            "node": "Compare with previous run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

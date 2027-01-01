@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix",
+      "url": "https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix",
       "headers": [
         {
           "name": "Authorization",
