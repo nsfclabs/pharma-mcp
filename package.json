@@ -12,7 +12,7 @@
     "access": "public"
   },
   "bin": {
-    "nsfclabs-pharma-mcp": "./bin/cli.mjs"
+    "nsfclabs-pharma-mcp": "bin/cli.mjs"
   },
   "scripts": {
     "start": "node ./bin/cli.mjs",
@@ -36,7 +36,7 @@
   "homepage": "https://labs.nsfc.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nsfclabs/pharma-mcp.git"
+    "url": "git+https://github.com/nsfclabs/pharma-mcp.git"
   },
   "license": "MIT"
 }
