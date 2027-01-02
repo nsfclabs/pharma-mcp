@@ -1,6 +1,7 @@
 # Drug patent expiry, biosimilars and Medicare prices with Apify MCP
 
 [![Global G3 Matrix MCP connector](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix)
+[![npm version](https://img.shields.io/npm/v/@nsfclabs/pharma-mcp.svg)](https://www.npmjs.com/package/@nsfclabs/pharma-mcp)
 
 Compare modeled protection dates and competitor matches across the US, Canada and EU. Five hosted MCP tools combine FDA, CMS, Health Canada and EMA records. A Node 18+ stdio bridge is available for clients that need it.
 
@@ -50,7 +51,7 @@ Use the 1-click install buttons on https://labs.nsfc.app or https://labs.nsfc.ap
   "mcpServers": {
     "nsfclabs-pharma": {
       "command": "npx",
-      "args": ["-y", "github:nsfclabs/pharma-mcp", "--server", "global-g3-matrix"],
+      "args": ["-y", "@nsfclabs/pharma-mcp", "--server", "global-g3-matrix"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -59,13 +60,14 @@ Use the 1-click install buttons on https://labs.nsfc.app or https://labs.nsfc.ap
 }
 ```
 
-Pass `--server all` to expose all 5 pharmaceutical datasets through one connection, or run `npx -y github:nsfclabs/pharma-mcp --list` to inspect all endpoints.
+Pass `--server all` to expose all 5 pharmaceutical datasets through one connection, or run `npx -y @nsfclabs/pharma-mcp --list` to inspect all endpoints.
 
 ## Official DNS-Verified MCP Registry Endpoints (`app.nsfc/*`)
 
 | Registry ID | Product | Pricing (PPE) | Streamable HTTP Endpoint | Glama Health |
 | :--- | :--- | :--- | :--- | :--- |
-| `app.nsfc/global-g3-matrix` | Global Pharma Patent Cliff & IRA Matrix (US, EU, Canada — 13 DBs) | `$0.04` / dossier | `https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix` | [![Global G3 Matrix MCP connector](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix) |
+| `app.nsfc/global-g3-matrix` | Global Pharma Patent Cliff & IRA Matrix (US, EU, Canada — 13 DBs) | `$0.04` / dossier | `https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix` | [![Global G3 Matrix MCP connector](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix)
+[![npm version](https://img.shields.io/npm/v/@nsfclabs/pharma-mcp.svg)](https://www.npmjs.com/package/@nsfclabs/pharma-mcp) |
 | `app.nsfc/us-fda-patent-cliff` | US FDA Patent Cliff & Medicare IRA Intelligence (6 DBs) | `$0.015` / record | `https://mcp.apify.com/?tools=nsfclabs/us-fda-patent-cliff` | [![US FDA Patent Cliff MCP connector](https://glama.ai/mcp/connectors/app.nsfc/us-fda-patent-cliff/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/us-fda-patent-cliff) |
 | `app.nsfc/health-canada-patent-cliff` | Health Canada Patent Cliff & CSP Intelligence (4 DBs) | `$0.015` / record | `https://mcp.apify.com/?tools=nsfclabs/health-canada-patent-cliff` | [![Health Canada Patent Cliff MCP connector](https://glama.ai/mcp/connectors/app.nsfc/health-canada-patent-cliff/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/health-canada-patent-cliff) |
 | `app.nsfc/us-canada-loe-arbitrage` | US–Canada Pharma Exclusivity Arbitrage (10 DBs) | `$0.025` / pair | `https://mcp.apify.com/?tools=nsfclabs/us-canada-loe-arbitrage` | [![US-Canada Arbitrage MCP connector](https://glama.ai/mcp/connectors/app.nsfc/us-canada-loe-arbitrage/badges/score.svg)](https://glama.ai/mcp/connectors/app.nsfc/us-canada-loe-arbitrage) |

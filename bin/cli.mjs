@@ -44,7 +44,7 @@ function printHelp() {
     "NSFC Labs Pharma MCP (stdio bridge for Streamable HTTP endpoints)",
     "",
     "Usage:",
-    "  APIFY_TOKEN=<token> npx -y github:nsfclabs/pharma-mcp [--server <name>]",
+    "  APIFY_TOKEN=<token> npx -y @nsfclabs/pharma-mcp [--server <name>]",
     "",
     "Available --server targets:",
     "  global-g3-matrix            13-DB US FDA + Health Canada + EU EMA + CMS IRA (default)",
